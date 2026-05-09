@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Profile dashboard page for Durga R with bio, skills, projects, and activity."
+    />
+    <title>Durga R | Profile Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #eef2ff;
+        --bg-2: #e7edff;
+        --panel: #ffffff;
+        --line: #e6eaf8;
+        --text: #111827;
+        --muted: #6b7280;
+        --primary: #4f46e5;
+        --primary-2: #6366f1;
+        --accent: #14b8a6;
+        --radius: 18px;
+        --shadow: 0 12px 30px rgba(40, 48, 114, 0.1);
+        --shadow-hover: 0 20px 40px rgba(40, 48, 114, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background:
+          radial-gradient(900px 480px at 6% -2%, #ffffff 0%, transparent 60%),
+          linear-gradient(180deg, #f8f9ff 0%, var(--bg) 100%);
+        color: var(--text);
+        line-height: 1.58;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 10px;
+        top: -48px;
+        background: #111827;
+        color: #fff;
+        padding: 10px 12px;
+        border-radius: 10px;
+      }
+
+      .skip-link:focus {
+        top: 10px;
+      }
+
+      .topbar {
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(8px);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .topbar-inner {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--primary), #9b8cff);
+        box-shadow: 0 0 0 4px #ecebff;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .topbar-title {
+        margin: 2px 0 0;
+        font-size: 20px;
+      }
+
+      .hero-strip {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 999px;
+        border: 1px solid #dce2ff;
+        background: #f7f8ff;
+        color: #374151;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .page {
+        padding: 28px 0 34px;
+      }
+
+      .profile-layout {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .panel:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-hover);
+        border-color: #d8def8;
+      }
+
+      .profile-card {
+        position: sticky;
+        top: 94px;
+      }
+
+      .avatar-wrap {
+        width: 108px;
+        height: 108px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+        padding: 4px;
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      }
+
+      .avatar {
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        object-fit: cover;
+        display: block;
+      }
+
+      .avatar-fallback {
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        display: none;
+        place-items: center;
+        font-weight: 700;
+        font-size: 28px;
+        color: #fff;
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      }
+
+      .profile-card h2 {
+        margin: 0;
+        font-size: 27px;
+        letter-spacing: -0.02em;
+      }
+
+      .muted {
+        color: var(--muted);
+        margin: 6px 0 0;
+      }
+
+      .profile-actions {
+        display: grid;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .meta-list {
+        list-style: none;
+        padding: 0;
+        margin: 18px 0 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .meta-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .meta-list li span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .meta-list li strong {
+        font-size: 14px;
+      }
+
+      .content-stack {
+        display: grid;
+        gap: 16px;
+      }
+
+      .stats-panel {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        padding: 14px;
+        background: linear-gradient(180deg, #ffffff 0%, #f9faff 100%);
+      }
+
+      .stat-card {
+        background: #f8f9ff;
+        border: 1px solid #ecefff;
+        border-radius: 14px;
+        padding: 14px;
+      }
+
+      .stat-label {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .stat-value {
+        margin: 8px 0 0;
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      .section-head {
+        margin-bottom: 10px;
+      }
+
+      .section-head h3 {
+        margin: 0;
+        font-size: 21px;
+        letter-spacing: -0.01em;
+      }
+
+      .prose {
+        margin: 0;
+        color: #374151;
+        font-size: 15px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .timeline {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 14px;
+      }
+
+      .timeline li {
+        padding: 0 0 0 14px;
+        border-left: 2px solid #e2e8ff;
+      }
+
+      .timeline h4 {
+        margin: 0;
+        font-size: 15px;
+      }
+
+      .timeline p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .project-card {
+        border: 1px solid #ebefff;
+        background: #fbfcff;
+        border-radius: 14px;
+        padding: 14px;
+      }
+
+      .project-card h4 {
+        margin: 0;
+      }
+
+      .project-card p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .project-banner {
+        height: 92px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+        background:
+          linear-gradient(140deg, rgba(79, 70, 229, 0.92), rgba(20, 184, 166, 0.82)),
+          var(--bg-2);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .chip {
+        border: 1px solid #dde4ff;
+        background: #f6f8ff;
+        color: #374151;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .icon-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .icon {
+        width: 16px;
+        height: 16px;
+        color: var(--primary);
+        flex: 0 0 auto;
+      }
+
+      .contact {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        color: #fff;
+      }
+
+      .btn-soft {
+        background: #f6f7ff;
+        border-color: #e8ebff;
+        color: #3f456a;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--line);
+        padding: 20px 0 32px;
+      }
+
+      .footer-inner p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 1024px) {
+        .profile-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-card {
+          position: static;
+        }
+      }
+
+      @media (max-width: 780px) {
+        .stats-panel {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-2,
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .contact {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .panel,
+        .btn {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <div class="brand-dot" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">Personal Dashboard</p>
+            <h1 class="topbar-title">User Profile</h1>
+            <div class="hero-strip" aria-label="Profile highlights">
+              <span class="hero-badge">Open to opportunities</span>
+              <span class="hero-badge">MBA Candidate</span>
+              <span class="hero-badge">Finance and Strategy</span>
+            </div>
+          </div>
+        </div>
+        <a
+          class="btn btn-primary"
+          href="https://www.linkedin.com/in/durga-r-a916ab339"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Open LinkedIn
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="page">
+      <div class="container profile-layout">
+        <aside class="panel profile-card" aria-label="Profile summary">
+          <div class="avatar-wrap">
+            <img
+              class="avatar"
+              src="file:///C:/Users/Durga.R/Desktop/profile%20page/profile.jpg.jpeg"
+              alt="Durga R profile photo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <div class="avatar-fallback">DR</div>
+          </div>
+          <h2>Durga R</h2>
+          <p class="muted">MBA Financial Management Student</p>
+          <p class="muted">Tiruchirappalli, Tamil Nadu, India</p>
+          <div class="profile-actions">
+            <a class="btn btn-soft" href="#about">About</a>
+            <a class="btn btn-soft" href="#projects">Projects</a>
+            <a class="btn btn-soft" href="#contact">Contact</a>
+          </div>
+          <ul class="meta-list">
+            <li><span>Focus</span><strong>Finance + Strategy</strong></li>
+            <li><span>Background</span><strong>B.Com</strong></li>
+            <li><span>Status</span><strong>Actively Learning</strong></li>
+          </ul>
+        </aside>
+
+        <section class="content-stack">
+          <section class="panel stats-panel" aria-label="Profile stats">
+            <article class="stat-card">
+              <p class="stat-label">Group Projects</p>
+              <p class="stat-value">1</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Projects</p>
+              <p class="stat-value">1</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Certifications</p>
+              <p class="stat-value">2</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Core Skills</p>
+              <p class="stat-value">14</p>
+            </article>
+          </section>
+
+          <section id="about" class="panel">
+            <div class="section-head">
+              <h3>About Me</h3>
+            </div>
+            <p class="prose">
+              Commerce graduate with specialized training in advanced strategic
+              management, human resources, and marketing. I have internship
+              exposure in financial analysis, data analysis, and marketing, with
+              strong interest in problem solving, data-driven decisions, and
+              business growth.
+            </p>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h3>Education & Certification</h3>
+            </div>
+            <ul class="timeline">
+              <li>
+                <h4>B.Com (Business/Commerce)</h4>
+                <p>Holy Cross College, Tiruchirappalli (2022-2025)</p>
+              </li>
+              <li>
+                <h4>SWAYAM (NPTEL)</h4>
+                <p>8-week Advanced Strategic Management in HR and Marketing</p>
+              </li>
+              <li>
+                <h4>HCL - Cyber and Data Security</h4>
+                <p>Completed certification in cyber and data security concepts.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section id="projects" class="panel">
+            <div class="section-head">
+              <h3>Projects</h3>
+            </div>
+            <div class="project-grid">
+              <article class="project-card">
+                <div class="project-banner">GROUP RESEARCH PROJECT</div>
+                <h4>
+                  A Study on Consumer Perception and Brand Loyalty Towards
+                  Packaged Foods (Amul)
+                </h4>
+                <p>
+                  Completed as a group project to analyze customer perception,
+                  buying behavior, and loyalty factors influencing packaged food
+                  brand preference toward Amul.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h3>Skills</h3>
+            </div>
+            <div class="chips">
+              <span class="chip">Financial analysis</span>
+              <span class="chip">Data analysis</span>
+              <span class="chip">Strategic management</span>
+              <span class="chip">Marketing management</span>
+              <span class="chip">Human resources</span>
+              <span class="chip">Problem solving</span>
+              <span class="chip">Decision making</span>
+              <span class="chip">Data interpretation</span>
+            </div>
+          </section>
+
+          <section id="contact" class="panel contact">
+            <div>
+              <h3>Contact</h3>
+              <p class="muted icon-row">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8" />
+                  <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+                <span>
+                  Email:
+                  <a href="mailto:durgarajendran325@gmail.com">durgarajendran325@gmail.com</a>
+                </span>
+              </p>
+              <p class="muted icon-row">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7.5 4h3l1 4-2 1.5c1 2 2.5 3.5 4.5 4.5l1.5-2 4 1v3A2.5 2.5 0 0 1 17 19C10.4 19 5 13.6 5 7A2.5 2.5 0 0 1 7.5 4Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                </svg>
+                <span>Mobile: <a href="tel:+919688332648">9688332648</a></span>
+              </p>
+              <p class="muted icon-row">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 9v8M7 6.5v.1M11 17V9h4v8m-4-4a2 2 0 0 1 4 0" stroke="currentColor" stroke-width="1.8" />
+                  <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+                <span>
+                  LinkedIn:
+                  <a
+                    href="https://www.linkedin.com/in/durga-r-a916ab339"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    linkedin.com/in/durga-r-a916ab339
+                  </a>
+                </span>
+              </p>
+            </div>
+            <a
+              class="btn btn-primary"
+              href="https://www.linkedin.com/in/durga-r-a916ab339"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Message Durga R
+            </a>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Durga R</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+    </script>
+  </body>
+</html>
